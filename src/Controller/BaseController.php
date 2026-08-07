@@ -46,7 +46,17 @@
         }
 
         protected function auth(): array {
-            $header = getallheaders()['Authorization'] ?? '';
+            $headers = [];
+            if (function_exists('getallheaders')) {
+                $headers = getallheaders();
+            } else {
+                foreach ($_SERVER as $name => $value) {
+                    if (str_starts_with($name, 'HTTP_')) {
+                        $headers[str_replace(' ', '-', ucwords(strtolower(str_replace('_', ' ', substr($name, 5)))))] = $value;
+                    }
+                }
+            }
+            $header = $headers['Authorization'] ?? '';
             if (!str_starts_with($header, 'Bearer ')) {
                 $this->fail('Token tidak ada', 401);
             }
