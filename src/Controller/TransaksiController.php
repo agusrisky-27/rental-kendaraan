@@ -44,7 +44,11 @@
 
                 $tglSewa = new \DateTime($item['tanggal_sewa']);
                 $tglKembali = new \DateTime($item['tanggal_kembali']);
-                $lama = (int) $tglSewa->diff($tglKembali)->days;
+                if ($tglKembali < $tglSewa) {
+                    $this->fail('Tanggal kembali tidak boleh sebelum tanggal sewa', 422);
+                }
+                // Sewa dan kembali di hari yang sama dihitung 1 hari
+                $lama = max(1, (int) $tglSewa->diff($tglKembali)->days);
                 $total = (float) $kendaraan->getHargaSewa() * $lama;
 
                 $transaksi = new Transaksi();
