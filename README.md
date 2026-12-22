@@ -25,7 +25,27 @@ REST API untuk mengelola rental kendaraan: user, kendaraan, pelanggan, transaksi
 
 3. Sesuaikan `config/database.php` bila host, user, atau password MySQL berbeda. Bawaannya `127.0.0.1`, user `root`, tanpa password.
 
-4. Ganti nilai `JWT_SECRET` di `config/database.php` dengan kunci acak milik sendiri, minimal 32 karakter. Jangan commit kunci tersebut.
+4. Isi environment variable `JWT_SECRET` dengan kunci acak milik sendiri, minimal 32 karakter. Tanpa kunci ini API berhenti dengan pesan error.
+
+   Buat kuncinya sekali saja, lalu simpan di tempat aman:
+
+   ```bash
+   openssl rand -hex 32
+   ```
+
+   Pasang di terminal yang akan menjalankan server.
+
+   ```bash
+   export JWT_SECRET="kunci-hasil-perintah-di-atas"
+   ```
+
+   Di Windows PowerShell:
+
+   ```powershell
+   $env:JWT_SECRET = "kunci-hasil-perintah-di-atas"
+   ```
+
+   Kalau memakai Apache (misalnya XAMPP), tulis `SetEnv JWT_SECRET "..."` di konfigurasi Apache di luar folder repo, lalu nyalakan ulang Apache. Jangan commit kunci ini. Kalau kuncinya diganti, semua user harus login ulang.
 
 5. Jalankan server.
 
@@ -100,4 +120,4 @@ Lama sewa dan total harga dihitung otomatis dari tanggal dan harga sewa per hari
 - `routes/`: daftar route
 - `src/Controller/`: logika tiap endpoint
 - `src/Entity/`: tabel database dalam bentuk class Doctrine
-- `config/`: koneksi database dan pengaturan JWT
+- `config/`: koneksi database dan pembacaan `JWT_SECRET`
