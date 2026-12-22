@@ -18,7 +18,7 @@
             $user->setNama($b['nama']);
             $user->setEmail($b['email']);
             $user->setPassword(password_hash($b['password'], PASSWORD_BCRYPT));
-            $user->setRole($b['role'] ?? 'staff');
+            $user->setRole('staff'); // role hanya boleh diubah admin lewat PUT /api/users/{id}
 
             $this->em->persist($user);
             $this->em->flush();
